@@ -1,0 +1,27 @@
+name: Check scripts
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax of every script
+        run: |
+          status=0
+          for f in $(find . -name '*.js' -not -path './.git/*' | sort); do
+            if node --check "$f"; then
+              echo "OK   $f"
+            else
+              echo "FAIL $f"
+              status=1
+            fi
+          done
+          exit $status

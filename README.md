@@ -64,6 +64,8 @@ The scripts use public Earth Engine datasets (book, Appendix B), plus some input
 
 The scripts follow the book's drafts and have not all been run end to end yet. Please report problems as GitHub issues.
 
+A GitHub Actions workflow (`.github/workflows/check-scripts.yml`) checks the JavaScript syntax of every script on each push. It catches typos such as missing brackets; it does not run the scripts in Earth Engine.
+
 ## Licence
 
 Code: MIT (see `LICENSE`). Datasets keep their own licences; cite them as listed in the book.
